@@ -25,7 +25,7 @@
 
 - Linux 目录结构
 
-   Linux 的目录是由 `/` 左斜杠开头的树状结构，所以 `/` 被称为根目录（root 目录）。例如 `/home` 就是根目录下的 home 目录，`/home/shorin` 就是根目录下的 home 目录里面的 shorin 目录。
+   Linux 的目录是由 `/` 左斜杠开头的树状结构，所以 `/` 被称为根目录（root）。例如 `/home` 就是根目录下的 home 目录，`/home/shorin` 就是根目录下的 home 目录里面的 shorin 目录。
 
 - 挂载
 
@@ -549,7 +549,7 @@ passwd
 
 这是 UEFI 引导的安装方式，如果你是 BIOS 设备请看 ArchWiki 的 GRUB 页面。
 
-就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据 ESP 挂载点和个人需求的不同，Bootloader 的选择也会不同。这里安装最常用的 `grub`，采用的是"ESP 挂载点为 `/efi` 且 `grub` 装进 ESP"的方案。
+就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据 ESP 挂载点和个人需求的不同，Bootloader 的选择也会不同。这里安装最常用的 `grub`，采用的是"ESP 挂载点为 `/efi` 的方案。
 
 1. 安装必要的软件包
 
@@ -577,7 +577,7 @@ passwd
 
    >`--bootloader-id` 取一个启动项名字；
 
-   上面这段命令在 `/efi/EFI/ARCH` 目录生成 `grubx64.efi` 文件，同时在主板的存储芯片（NVRAM）中生成对应的启动项。
+   上面这段命令在 `/efi/EFI/ARCH` 目录生成 `grubx64.efi` 文件，把 grub 安装到了 `/boot/grub`，同时在主板的存储芯片（NVRAM）中生成对应的启动项。
 
 3. 可选：安装回退引导
 
@@ -671,13 +671,11 @@ passwd
    ok=1
    ```
 
-   > 注意，如果你使用 LVM、RAID 或 encryption 则不适用这个方法
-
 ### ZRAM
 
 > [zswap - ArchWiki](https://wiki.archlinux.org/title/Zswap) | [zram - ArchWiki](https://wiki.archlinux.org/title/Zram)
 
-ZRAM 将内存的部分空间用作交换空间，如果你没有配置 Swap，请一定配置 ZRAM。
+ZRAM 将内存的部分空间用作交换空间。整理内存中的闲置数据，提高运行速度，扩大可用内存。如果你没有配置 Swap，请一定配置 ZRAM。
 
 1. 安装 zram-generator
 
@@ -865,7 +863,7 @@ cmatrix -r
 
 2. 给 AI 指令进行系统安装
 
-   >因为 Live 环境没有中文输入法，只能用英文和 AI 交流，输入一些简单的短语就行，实在不懂的话让豆包帮忙翻译。
+   因为 Live 环境没有中文输入法，只能用英文和 AI 交流，输入一些简单的短语就行，实在不懂的话让豆包帮忙翻译。
 
    以下是一个最小化的提示词示例，注意把 root 密码改成你自己的：
 
@@ -874,14 +872,14 @@ cmatrix -r
 
    # 我们现在在 archiso 的 live 环境里。首先扩大 cowspace 的大小，然后自动安装 archlinux。Root 密码设置为 shorin。
    ```
-   > 无论你怎么写提示词，都必须先告诉 AI 现在在 Arch Linux 的 Live 环境中，然后第一件事情必须是增加 cowspace 大小，否则运行空间会不够用。
+   无论你怎么写提示词，都必须先告诉 AI 现在在 Arch Linux 的 Live 环境中，然后第一件事情必须是增加 cowspace 大小，否则运行空间会不够用。
 
-   你也可以带上更具体的需求，不过更推荐的用法是让 AI 按照这篇文档进行安装。OpenCode 自带了网络搜索和网页爬取工具：
+   你也可以带上更具体的需求，不过我更推荐的用法是让 AI 按照这篇文档进行安装。OpenCode 自带了网络搜索和网页爬取工具：
 
    ```text
    We are in the archiso live. First, increase the cowspace size. Then install archlinux following the guide from github.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide.
    ```
-   此时 AI 会根据文档的步骤向你确认一系列事情。
+   此时 AI 会根据这篇文档的步骤向你确认一系列事情。
 
 3. 重启
 
