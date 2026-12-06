@@ -37,7 +37,7 @@
 
 ## 这是你在这篇文章之后能够获得的 Niri 环境
 
-![](https://raw.githubusercontent.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide/261066c1f1b6a8e103cdf3416cb587ad900bd1d1/wiki/pictures/waybar-bottom-niri.png)
+![](https://raw.githubusercontent.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide/51108637f9b87603438c625e002763871e65eec3/wiki/pictures/waybar-bottom-niri.png)
 
 视频教程（旧版）：[「Niri 入门指南 2025」颠覆传统桌面体验，最适合新手的窗口管理器](https://www.bilibili.com/video/BV1fgUEBMEMZ/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
 
