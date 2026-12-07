@@ -22,7 +22,7 @@
 
 ## 这是我的 KDE
 
-![](https://raw.githubusercontent.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide/51108637f9b87603438c625e002763871e65eec3/wiki/pictures/KDE-preview.png)
+![](https://raw.githubusercontent.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide/9fa5b7101fb0e1d2c9028380cc60240996032706/wiki/pictures/KDE-preview.png)
 
 ## 桌面编辑
 
