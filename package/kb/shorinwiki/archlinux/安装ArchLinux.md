@@ -184,11 +184,24 @@ timedatectl set-ntp true
    
    命令比较长，注意检查拼写。可以用 `cat /etc/pacman.d/mirrorlist` 命令把文件内容打印出来看看有没有写错。
    
-   >`echo` 用于打印字符；
+   `echo` 用于打印字符；
    
-   >`''`两个单引号括起来的是要打印的内容。此处必须是单引号，因为`$repo`和`$arch`的美元符号代表取`repo`和`arch`这两个变量的值，这两个变量是留给 pacman 包管理器的占位符，在 Shell 里取值为空，单引号括起来能将其作为字符串原原本本地打印出来；
+   `''`两个单引号括起来的是要打印的内容。此处必须是单引号，因为`$repo`和`$arch`的美元符号代表取`repo`和`arch`这两个变量的值。这两个变量是留给 pacman 包管理器的占位符，在 Shell 里取值为空。单引号括起来能将其作为字符串原原本本地打印出来；
    
-   >`>`紧接着的大于号将打印出来的文字覆盖写入（清空原本的文件并写入） `/etc/pacman.d/mirrorlist`，这个文件在 `/etc` 目录下的 `pacman.d` 目录里，名字是 `mirrorlist`。
+   `>`紧接着的大于号将打印出来的文字覆盖写入（清空原本的文件并写入） `/etc/pacman.d/mirrorlist`，这个文件在 `/etc` 目录下的 `pacman.d` 目录里，名字是 `mirrorlist`。
+
+   可选：再加上中科大和清华的镜像站作为备用。`>>` 是在文件末尾追加，不会清空原本的内容。
+
+   ```
+   echo 'Server = https://mirrors.ustc.edu.cn/archlinux/$repo/os/$arch' >> /etc/pacman.d/mirrorlist
+   echo 'Server = https://mirrors.tuna.tsinghua.edu.cn/archlinux/$repo/os/$arch' >> /etc/pacman.d/mirrorlist
+   ```
+
+3. 同步软件数据
+
+   ```
+   pacman -Sy
+   ```
 
 #### 如果你不在中国大陆
 
@@ -215,7 +228,9 @@ pacman -Sy
 
 <details><summary>[展开/收起]</summary>
 
-我们从 U 盘加载的其实也是一个 Arch Linux 系统，称为 Live 环境。如果你有兴趣，可以安装一个终端文档管理器可视化查看当前 Live 环境的目录（btw，我把 Live 环境称作 icu）。
+我们从 U 盘加载的其实也是一个 Arch Linux 系统，称为 Live 环境。如果你有兴趣，可以安装一个终端文档管理器可视化查看当前 Live 环境的目录，~~btw，我把 Live 环境称作 icu~~。
+
+> btw，by the way 的首字母缩写，意思是“顺便一提”。
 
 ```bash
 pacman -S yazi
@@ -444,7 +459,7 @@ pacstrap -K /mnt base linux linux-firmware btrfs-progs networkmanager vim sudo a
 
 #### Vim 文本编辑器基础操作
 
-Vim 是以键盘操作为核心理念的文本编辑器，很陌生，但是绝对值得一学。
+Vim 是以键盘操作为核心理念的文本编辑器，绝对值得一学。
 
 `i` 键进入编辑模式；
 
@@ -513,7 +528,7 @@ hwclock --systohc
    vim /etc/locale.gen
    ```
 
-   左斜杠键进入搜索模式；输入 `en_US`，回车确认搜索，按`n键`或者`Shift+n键`可以跳转搜索到的项目；`x` 键剪贴掉 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8` 前面代表注释的井号；`:wq` 保存并退出。
+   左斜杠键进入搜索模式；输入 `en_US`，回车确认搜索，按`n键`或者`Shift+n键`可以跳转下一个或上一个搜索到的项目；`x` 键剪贴掉 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8` 前面代表注释的井号；`:wq` 保存并退出。
 
 2. 生成本地化配置
 
@@ -536,6 +551,8 @@ hwclock --systohc
    `esc` 退出编辑模式；`:wq` 保存并退出。
 
    >`/etc/locale.conf` 这个文件是系统级的语言设置，写入 `zh_CN.UTF-8` 可以设置系统语言为中文，但是会导致 TTY 的中文字符全部变成豆腐块，所以不建议这么做。我们后面安装完桌面环境后在用户空间修改系统语言。
+
+   > TTY 是自带的虚拟控制台，通常用快捷键 Ctrl+Alt+F1~F7 切换。我们现在所在的就是 TTY1，运行 `tty` 命令可以看到相应的输出。
 
 ### 设置主机名
 
